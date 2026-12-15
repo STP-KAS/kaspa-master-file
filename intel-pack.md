@@ -55,6 +55,7 @@ Live L1 snapshot (api.kaspa.org, this date) plus kaspaexplained.com / rusty-kasp
 | ID | Path | What it is | Value |
 | --- | --- | --- | --- |
 | **R-TG-RND** | `LOCAL/atelgram rd/` | Core R&D Telegram cleans (11 files). Not in this repo. | Critical protocol design |
+| **R-TG-RND-2026-12** | `LOCAL/ChatExport_2026-12-15` | Public Core R&D Telegram Desktop HTML (31 Aug–15 Dec 2026). Not in this repo. Reasoning: [`CORE-RND.md`](CORE-RND.md). | How core/contributors work. Drafts stay drafts. |
 | **R-DISCORD** | `LOCAL/adiscord api/` | 41 Discord channel dumps. Not in this repo. | Ecosystem, product demand, timeline |
 | **R-TRANSCRIPTS** | `LOCAL/atranscriptskaspa/` | Founder/core deep dives. Not in this repo. | Architecture intent, narrative |
 | **R-GITHUB** | `LOCAL/kaspa-github-repos-*.csv/json/md` | All GitHub repos mentioned in TG+Discord. **Not in this GitHub repo.** | Code map / dependency radar |

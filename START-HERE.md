@@ -29,3 +29,5 @@ Intern roundup (20 Sep, @kaspaunchained, catalog, not a pin): https://x.com/kasp
 **Every STP-KAS repo, judged against this board (Grok 4.7, 21 Sep 2026):** [`GROK-47-REVIEW.md`](GROK-47-REVIEW.md). What each repo is: [`STP-REPOS.md`](STP-REPOS.md).
 
 **Snapshot history** (what agents did, newest first): [`SNAPSHOT-HISTORY.md`](SNAPSHOT-HISTORY.md).
+
+Core R&D Telegram, observer (31 Aug–15 Dec 2026 export; drafts stay drafts): [`CORE-RND.md`](CORE-RND.md).

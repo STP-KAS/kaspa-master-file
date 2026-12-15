@@ -1,7 +1,7 @@
 {
   "title": "Kaspa master file",
   "repo": "https://github.com/STP-KAS/kaspa-master-file",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "disclaimer": "Not Kaspa core. Not official KNS. @StppStp. Merged Active KIP is law. Open PR is not. Current pins: section now (kept current by the daily sweep; see updated).",
   "sections": [
     {
@@ -45,10 +45,16 @@
           "note": "#1152 https://github.com/kaspanet/rusty-kaspa/pull/1152 \"UtxoIndex: covenant id index, adds paginated GetUtxosByCovenantIds RPC\" merged by IzioDev 2026-11-03T14:24:08Z as af6ff23a https://github.com/kaspanet/rusty-kaspa/commit/af6ff23a0b3e8271407da3203ce4017dd188d7ec (head c2daed53). IzioDev APPROVED 13:36:48Z review 5753100878; michaelsutton APPROVED 13:39:14Z review 5753133404. Adds paginated GetUtxosByCovenantIds; requires --utxoindex --covenant-index. #1164 https://github.com/kaspanet/rusty-kaspa/pull/1164 \"rpc: add GetTransactionsByAcceptingBlock\" (michaelsutton) merged 2026-11-04T15:01:48Z as 4863866f https://github.com/kaspanet/rusty-kaspa/commit/4863866fce8439d0305b410fc4d802e7261d54d0, closing #1163 https://github.com/kaspanet/rusty-kaspa/issues/1163. IzioDev APPROVED 14:37:21Z review 5770149870. Request takes 1–8192 unique transaction ids; accepting-block selector is hash or DAA score. Merged code documents reorg and retention limits. rusty-kaspa master has since moved to 5417ed03 (12 Nov; see the Live row); newest release v2.1.0. #1159 previously merged b85380d1. Merged code at 4863866f (covenant_ids.rs L109-L155 https://github.com/kaspanet/rusty-kaspa/blob/4863866fce8439d0305b410fc4d802e7261d54d0/indexes/utxoindex/src/stores/covenant_ids.rs#L109-L155) says ids \"are traversed in ascending covenant id order regardless of request order\" and bounds each page by a weighted db-op budget (seek 10, advance 1; default 5,000 when the caller supplies none); the #1152 body still says \"ids traverse in request order\". In the Kaspa Core R&D Telegram (16382 https://t.me/kasparnd/16382, 23 Oct 10:20Z), Ds (@Dstakes; D-Stacks wrote #991 https://github.com/kaspanet/rusty-kaspa/pull/991) wrote that the 5,000-id and 5,000-spk limits allow \"5k * 5k i.e. 2.5m seeks\" and \"I think the most secure fix is to just limit based on number of db ops, not on number of returned items\"; the PR commit 0a72b99a https://github.com/kaspanet/rusty-kaspa/commit/0a72b99acdb7ab594d10f0e73bcf99c9765fc7e6 \"feat(indexes): budget covenant page queries by weighted db ops\" is dated 26 Oct 13:23Z. Sutton in the same group on #1164 (16453 https://t.me/kasparnd/16453, 4 Nov 15:14Z): \"it returns a fully populated tx, including the input utxo entries (with their spks)\"; (16457 https://t.me/kasparnd/16457, 15:28Z): \"The tx is not kept forever, only for the pruning period (and it's kept even if the UTXO was spent later)\"; (16455 https://t.me/kasparnd/16455, 15:17Z): \"we should support utxo notifications by cov id\". The #1152 body says \"No notifications or aggregates\"; no rusty-kaspa issue or pull for covenant-id notifications was found on 9 Nov. Open issue #1151 https://github.com/kaspanet/rusty-kaspa/issues/1151 \"rpc & client: make getUtxosByAddresses (v1) deprecated\" (IzioDev, 15 Oct). Third-party tooling: STP-KAS/kaspa-builders https://github.com/STP-KAS/kaspa-builders. Prior cell (to 13 Nov): SNAPSHOT-HISTORY SNAPSHOT-HISTORY.md#moved-from-readme-on-13-nov-2026."
         },
         {
+          "name": "Core R&D Telegram (observer)",
+          "url": "https://t.me/kasparnd",
+          "chip": "observer",
+          "note": "Public group t.me/kasparnd. Not a KIP. Desk read of LOCAL/ChatExport_2026-12-15 (Telegram Desktop HTML, 31 Aug–15 Dec 2026, messages 15882–17081). Last import ended at 16465 (9 Nov). New window 16466–17081: 549 messages. How they work and think: CORE-RND.md https://github.com/STP-KAS/kaspa-master-file/blob/main/CORE-RND.md. GitHub objects named there already have Now rows (PQAI fork plan, ZK opcodes, PQ research repos, Argent, P2P hole punching, SilverScript units). Drafts stay drafts. Raw dump is not in this repo."
+        },
+        {
           "name": "P2P hole punching (rusty-kaspa #1165)",
           "url": "https://github.com/kaspanet/rusty-kaspa/pull/1165",
           "chip": "open",
-          "note": "**Open, not merged.** #1165 https://github.com/kaspanet/rusty-kaspa/pull/1165 \"Support hole punching via LibP2p\" (someone235, opened 9 Nov 17:57:23Z, head 0fbd483d https://github.com/kaspanet/rusty-kaspa/commit/0fbd483d14ee8728157fd38b84aa32ff77e3373c (12 Nov 11:10:23Z, \"clippy\", one commit after 43b9919d \"Add libp2p inbound limit\" of 11 Nov), 8 commits, 55 files, +7,923/−568; at the 13 Dec read 0 reviews, 1 conversation comment and 0 inline comments, last updated 26 Nov 21:18:01Z). Per its body: a public relay helps two NATed nodes coordinate a direct QUIC connection with libp2p DCUtR, and the normal Kaspa handshake then runs on that direct connection; \"Kaspa messages are never sent over the relay circuit as a fallback\"; libp2p sessions take at most half the outbound target (\"four with the default target of eight\"); relay circuits are \"10 seconds and 1 MiB of traffic each\"; the libp2p UDP port is 16112 on mainnet and 16212 on Testnet 10 (--relay-port); the node identity is a fresh Ed25519 key per start, kept only in memory. Ori in the Kaspa Core R&D Telegram (16463 https://t.me/kasparnd/16463, 9 Nov 18:02Z): \"Inspired by @elldeeone's implementation, I tried to minimize changes to the codebase. I also used UDP hole punching because it's considered more reliable and doesn't require special support from NATs.\" Sutton (16464 https://t.me/kasparnd/16464, 19:27Z): \"this is strategic stuff\". Sutton opened the group topic on private-peer connections on 13 Oct 2025 (5091 https://t.me/kasparnd/5091). elldeeone's fork branch: kaspa-builders https://github.com/STP-KAS/kaspa-builders/blob/main/entries/node-tools-third-party.md. Prior cell (to 13 Dec): SNAPSHOT-HISTORY SNAPSHOT-HISTORY.md#moved-from-readme-on-13-dec-2026."
+          "note": "**Open, not merged.** #1165 https://github.com/kaspanet/rusty-kaspa/pull/1165 \"Support hole punching via LibP2p\" (someone235, opened 9 Nov 17:57:23Z, head 0fbd483d https://github.com/kaspanet/rusty-kaspa/commit/0fbd483d14ee8728157fd38b84aa32ff77e3373c (12 Nov 11:10:23Z, \"clippy\", one commit after 43b9919d \"Add libp2p inbound limit\" of 11 Nov), 8 commits, 55 files, +7,923/−568; at the 13 Dec read 0 reviews, 1 conversation comment and 0 inline comments, last updated 26 Nov 21:18:01Z). Per its body: a public relay helps two NATed nodes coordinate a direct QUIC connection with libp2p DCUtR, and the normal Kaspa handshake then runs on that direct connection; \"Kaspa messages are never sent over the relay circuit as a fallback\"; libp2p sessions take at most half the outbound target (\"four with the default target of eight\"); relay circuits are \"10 seconds and 1 MiB of traffic each\"; the libp2p UDP port is 16112 on mainnet and 16212 on Testnet 10 (--relay-port); the node identity is a fresh Ed25519 key per start, kept only in memory. Ori in the Kaspa Core R&D Telegram (16463 https://t.me/kasparnd/16463, 9 Nov 18:02Z): \"Inspired by @elldeeone's implementation, I tried to minimize changes to the codebase. I also used UDP hole punching because it's considered more reliable and doesn't require special support from NATs.\" Sutton (16464 https://t.me/kasparnd/16464, 19:27Z): \"this is strategic stuff\". Sutton opened the group topic on private-peer connections on 13 Oct 2025 (5091 https://t.me/kasparnd/5091). elldeeone's fork branch: kaspa-builders https://github.com/STP-KAS/kaspa-builders/blob/main/entries/node-tools-third-party.md. **15 Dec (Telegram import):** coderofstuff in Core R&D (16474 https://t.me/kasparnd/16474, 11 Nov 22:10Z) asked that elldeeone be named co-author of #1165: \"before this PR there has been several iterations of this work on his side\" and \"I'd like to make sure that @elldeeone 's contributions are recognized\". Not a merge. Observer reasoning: CORE-RND.md. Prior cell (to 13 Dec): SNAPSHOT-HISTORY SNAPSHOT-HISTORY.md#moved-from-readme-on-13-dec-2026."
         },
         {
           "name": "KIPs",
@@ -450,7 +456,7 @@
           "name": "Core R&D Telegram",
           "url": "https://t.me/kasparnd",
           "chip": "rnd",
-          "note": "Observer-first. Recaps: kaspa.news."
+          "note": "Observer-first. Recaps: kaspa.news. 15 Dec export LOCAL/ChatExport_2026-12-15. Reasoning: CORE-RND.md. Drafts stay drafts."
         }
       ]
     },
@@ -1170,7 +1176,7 @@
           "name": "t.me/kasparnd",
           "url": "https://t.me/kasparnd",
           "chip": "rnd",
-          "note": "Core R&D. ~2958 members. No public web archive. Recaps: kaspa.news."
+          "note": "Core R&D. ~2958 members. No public web archive. Recaps: kaspa.news. Observer reasoning 15 Dec: CORE-RND.md (messages 16466–17081 after the 9 Nov import). Raw dump not in this repo."
         },
         {
           "name": "Telegram Bot API",
@@ -1382,6 +1388,12 @@
       "id": "rnd-log",
       "title": "R&D / Discord log (public recaps)",
       "rows": [
+        {
+          "name": "15 Dec Core R&D Telegram import 16466–17081",
+          "url": "https://t.me/kasparnd",
+          "chip": "observer",
+          "note": "LOCAL/ChatExport_2026-12-15. How they work: CORE-RND.md. Not a KIP. PQAI / #1195 / kaa / ots-chain already on Now. coderofstuff 16474 elldeeone co-author ask on rusty-kaspa #1165."
+        },
         {
           "name": "20 Sep kccs#28 + #1104/#1132 gate",
           "url": "https://github.com/kaspanet/kccs/issues/28",

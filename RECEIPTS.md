@@ -952,3 +952,17 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 | Node telemetry & honest caveats | `kaspad` stayed synced with zero handle leaks (`4,124` -> `3,931`) and `264.47 GB` free on `C:\`, while WS RAM rose `7.38 -> 10.04 GB` (`PM 12.30 GB`) and held steady through the `90 s` cooldown. Shared bank UTXO pool depletion mid-Phase-2 caused `1,024` `No available UTXO` errors, starving Phase 2 `seal_escrow_hardened` batch settles (after `390 x 1.0 tKAS` escrows were funded) and `512/512` Phase 2 `KOC2` race loops—noted as our runner funding lesson for the next graduated TPS ramp |
 | Sweep & cleanup | `1,268.47 tKAS` swept back to desk wallet; `0` UTXOs / `0.0000 tKAS` verified live across all `15` ephemeral P2PK roles; temporary campaign directory removed from desk PC and sanitized results archived on box |
 | Full logs | `STP-KAS/tn-master` Finding 236 & updated [`docs/2026-12-20-tn10-v230-field-report.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/2026-12-20-tn10-v230-field-report.md) ([commit `1328034`](https://github.com/STP-KAS/tn-master/commit/1328034924dc963980ea37d5a6bb494a077c9042)) |
+
+### 2026-12-20 (Brussels ~13:45) — TN10 `v2.3.0` Graduated TPS/Mass Ramp & 60 s Multi-dApp Collision (Evidence A)
+
+- **Counter:** Not Pulse's count
+- **Setup:** Local synced Windows 11 Pro `kaspad v2.3.0` TN10 node (`C:\Users\Fermi\...`), one Node.js + kaspa WASM SDK client process, isolated per-workload UTXO pools
+
+| Area | Verified live `v2.3.0` outcome |
+| --- | --- |
+| P2PK ramp (`1,690 g/tx`) | 250 / 500 / 1,000 tx/s accepted 100%; our single client process topped out at ~1,000 tx/s submitted; 1,500 and "max" steps had 38,586 and 44,704 rejections (reason not recorded) |
+| 64 KB payload ramp (`132,762 g/tx`) | 5 / 10 / 20 / 40 tx/s accepted 100% (up to 2.50 MB/s, 5.32M mass/s); "max" step 18.22 tx/s accepted of 637.93 submitted |
+| 60 s collision | Only spike 1 of 3 completed: 148/150 dApp txs confirmed, p50/p95/max 322/791/1,408 ms; spike 2 stopped on an empty `KCC-20` pool — isolated pools did not remove starvation |
+| Node | Synced throughout; WS 10.45 → 10.63 GB, no release after ~6.6 min idle; handles 4,020–4,143; ~278.6 GB free |
+| Sweep & cleanup | `AmmPool` closed; 1,637.53 tKAS swept, 0 UTXOs on all 19 ephemeral roles; vault/peg and resumed escrow UTXOs not recovered; campaign folder removed |
+| Full logs | `STP-KAS/tn-master` Findings 237–238 & [`docs/2026-12-20-tn10-v230-field-report.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/2026-12-20-tn10-v230-field-report.md) |

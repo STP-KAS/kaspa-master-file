@@ -939,3 +939,16 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 | Consolidated `2026-12-20` Field Report | Published single consolidated report tying Findings 216–235 and all `2026-12-20` commits across 6 repos together |
 | Sweep & cleanup | `0` UTXOs / `0.0000 tKAS` remaining across all 7 ephemeral P2PK roles and all 4 contract addresses; all temp dirs, archives, and key files removed |
 | Full logs | `STP-KAS/tn-master` [Consolidated `2026-12-20` `v2.3.0` Field Report](https://github.com/STP-KAS/tn-master/blob/main/docs/2026-12-20-tn10-v230-field-report.md) & Findings 234–235 ([commit `b15253d`](https://github.com/STP-KAS/tn-master/commit/b15253d86e8ac188adf8d60e10723ef4b9566002)), `STP-KAS/pow-rail` [`docs/tn10-v230-batch-scaling-koc2-2026-12-20.md`](https://github.com/STP-KAS/pow-rail/blob/main/docs/tn10-v230-batch-scaling-koc2-2026-12-20.md) ([commit `70b218f`](https://github.com/STP-KAS/pow-rail/commit/70b218f94275ba44969b2188831f80d71f2cba69)) |
+
+### 2026-12-20 (Brussels ~12:40) — TN10 `v2.3.0` 43-Minute Congested Competing-Fee-Tier Endurance & Priority Matrix (Evidence A)
+
+- **Counter:** Not Pulse's count
+- **Setup:** Local synced Windows 11 Pro `kaspad v2.3.0` TN10 node (`C:\Users\Fermi\...`) with UTXO index (`vDAA 654,281,730` -> `654,309,413`); `43.25 min` campaign (`11:53:40`–`12:36:55` Brussels time)
+
+| Area | Verified live `v2.3.0` outcome |
+| --- | --- |
+| Overall throughput & inclusion | `4,225` submitted / `4,200` accepted / `4,195` confirmed tracked workload txs (`1,720` Phase 1 + `2,475` Phase 2; `100%` inclusion, `0` timeouts), `327.38 MB` pushed, `2,857.70 tKAS` fees burned across `Filler`, `vault.sil`, `peg.sil`, `KOC2_64KB`, `AmmPool_Swap`, and `KCC20_FanIn` |
+| Fee-market dynamics & priority separation | Phase 1 Burst 1 lifted feerates to `909.1 sompi/g` normal (`+809%`) / `7,874.4 sompi/g` priority (`+7,774%`), with all 3 bursts decaying to `100 sompi/g` baseline in `5 s`. Across all `4,195` confirmed txs, p95 tail latency dropped monotonically: `12,564 ms` (`1x`) -> `10,472 ms` (`5x`) -> `8,039 ms` (`10x`) -> `4,447 ms` (`25x`) -> `2,704 ms` (`50x`, `1.78x` faster p50) -> `1,408 ms` (`squarePlan`, `2.74x` faster p50, `89%` p95 cut); `KOC2_64KB` max latency dropped `31,953 ms` (`1x`) -> `1,123 ms` (`squarePlan`) |
+| Node telemetry & honest caveats | `kaspad` stayed synced with zero handle leaks (`4,124` -> `3,931`) and `264.47 GB` free on `C:\`, while WS RAM rose `7.38 -> 10.04 GB` (`PM 12.30 GB`) and held steady through the `90 s` cooldown. Shared bank UTXO pool depletion mid-Phase-2 caused `1,024` `No available UTXO` errors, starving Phase 2 `seal_escrow_hardened` batch settles (after `390 x 1.0 tKAS` escrows were funded) and `512/512` Phase 2 `KOC2` race loops—noted as our runner funding lesson for the next graduated TPS ramp |
+| Sweep & cleanup | `1,268.47 tKAS` swept back to desk wallet; `0` UTXOs / `0.0000 tKAS` verified live across all `15` ephemeral P2PK roles; temporary campaign directory removed from desk PC and sanitized results archived on box |
+| Full logs | `STP-KAS/tn-master` Finding 236 & updated [`docs/2026-12-20-tn10-v230-field-report.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/2026-12-20-tn10-v230-field-report.md) ([commit `1328034`](https://github.com/STP-KAS/tn-master/commit/1328034924dc963980ea37d5a6bb494a077c9042)) |

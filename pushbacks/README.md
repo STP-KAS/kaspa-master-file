@@ -1,0 +1,12 @@
+# Pushbacks — study notes, not facts
+
+> **Not a source of truth.** This folder is **not** part of the facts-only master file.
+> We do not claim to hold the truth or to be right. These are study questions, observations and pushback notes written while reading Kaspa code and pull requests. We may be misreading code, missing context, or looking at work in progress that will change. Corrections are always welcome.
+
+The rest of `kaspa-master-file` stays strictly facts-only, with every line sourced. This folder holds dated pushback notes from 20 Dec 2026 onward. Each note links the public code or PR it refers to, so anyone can check it.
+
+## Index
+
+| Date | Items | Topics |
+|---|---|---|
+| [2026-12-20](2026-12-20.md) | O52–O55 | DAGKnight PR #1200 reroute / rank saving; mempool minimum relay fee vs. feerate mass basis; P2P replace-by-fee; safe-RPC `allow_orphan` |

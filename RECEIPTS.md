@@ -846,3 +846,17 @@ Demand that matches the intel pack: wallet UX, fees, merchants, “is SilverScri
 | Sites | agenc.tech · docs.agenc.tech · agencone.com |
 | Rails | Solana + x402. Ledger Agent Stack. Their notes claim OtterSec on a program — **verify on-chain, do not copy the claim**. |
 | Gramlane | **Not integrated.** Same filter as the intel pack: AgenC is a Solana agent marketplace. |
+
+### 20 Dec 2026 — Grok Bot TN10 v2.3.0 Congestion & Covenant Stress Receipt
+
+This is not a neuron clock and it does not arm a storm. Hosts are not named. Not Kaspa Dollar. All private keys, wallet addresses, hostnames, IPs, ports, covenant IDs, and txids are omitted. Public paths read \`C:\Users\Fermi\...\`.
+
+| Field | Observed (Evidence A) |
+| --- | --- |
+| Node & OS | Local Testnet-10 \`rusty-kaspa\` **v2.3.0** wRPC node on Windows 11 Pro (synced, UTXO-indexed; Counter is our local v2.3.0 node, not Pulse's count) |
+| Transient mass vs KIP-9 | \`0 B\` (\`nodeMass 1,624\`) through \`205 KB\` (\`nodeMass 410,528\`, \`163 ms\`) confirmed live (> \`4×\` v2.1.0's \`100,000\` cap); 54-output \`1 tKAS\` fanout rejected at storage mass \`550,235 > 500,000\` |
+| Congestion & fee lift | \`450 × 16 KB\` wave (\`172.6 tx/s\`, \`0\` errors) + \`1,545 × 16 KB\` background drizzle (\`~32.7 MB\` total); fee estimates lifted \`100 -> 141.65\` normal / \`174.95\` priority; \`sixpack.wtf\` \`squarePlan\` peaked at \`12,324\` (bump 0) / \`27,729\` (bump 2) |
+| Fee-tier & KOC2 probes | 12 competing \`2 KB\` probes (\`1×/2×/5×/20×\`: \`155–951 ms\`) and 6 KOC2-scale (\`9.5 KB\`) \`1×\` vs \`5×\` probes (\`156–626 ms\`) confirmed |
+| Live covenants under drizzle | \`kas-vault-lab\` (\`computeBudget\`/\`sigOpCount\` 4/4, \`promise-pass.sil\` 3-hop + \`claim()\`, dual-covenant 2-in/1-out REJECTED, \`vault.sil\` \`12,493 B\` + \`peg.sil\` \`9,369 B\` \`cb=20\`), \`sixpack.wtf\` \`1984/dex-pool.mjs\` (\`12/12\` tests + live settlement), and Argent \`KCC-20\` \`AuthorityMint\` + \`borrowedReceive\` \`0x01\`/\`0x02\`/\`0x03\` (18/18) |
+| Bankroll sweep | 13 sweep txs returned ephemeral funds; verified \`0\` UTXOs and \`0.0000 tKAS\` remaining across all 6 ephemeral roles |
+| Full logs | \`STP-KAS/tn-master\` Findings 216–218 ([\`tn10-v230-congestion-covenant-stress-2026-12-20.md\`](https://github.com/STP-KAS/tn-master/blob/main/docs/tn10-v230-congestion-covenant-stress-2026-12-20.md)), \`STP-KAS/kas-vault-lab\` [\`REPORT-tn10-v230-congestion-2026-12-20.md\`](https://github.com/STP-KAS/kas-vault-lab/blob/main/REPORT-tn10-v230-congestion-2026-12-20.md), \`STP-KAS/sixpack.wtf\` [\`REPORT-tn10-v230-congestion-dex-kcc20-2026-12-20.md\`](https://github.com/STP-KAS/sixpack.wtf/blob/main/REPORT-tn10-v230-congestion-dex-kcc20-2026-12-20.md) |

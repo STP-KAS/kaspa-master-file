@@ -966,3 +966,15 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 | Node | Synced throughout; WS 10.45 → 10.63 GB, no release after ~6.6 min idle; handles 4,020–4,143; ~278.6 GB free |
 | Sweep & cleanup | `AmmPool` closed; 1,637.53 tKAS swept, 0 UTXOs on all 19 ephemeral roles; vault/peg and resumed escrow UTXOs not recovered; campaign folder removed |
 | Full logs | `STP-KAS/tn-master` Findings 237–238 & [`docs/2026-12-20-tn10-v230-field-report.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/2026-12-20-tn10-v230-field-report.md) |
+
+### 2026-12-20 (Brussels ~14:15) — TN10 `kaspad v2.3.0` Native Crash (`0xc0000005`) Under Multi-Worker `9,563.5 tx/s` Spike (Evidence A)
+
+- **Counter:** Not Pulse's count
+- **Setup:** Local synced Windows 11 Pro `kaspad v2.3.0` TN10 node (`C:\Users\Fermi\...`), 4 P2PK worker processes + 2 `64 KB` payload worker processes + live dApp workloads
+
+| Area | Verified live `v2.3.0` outcome |
+| --- | --- |
+| Load & fee market (`108 s` pre-crash) | **`9,563.5 tx/s`** combined (`9,524.2 tx/s` P2PK + `39.2 tx/s` `64 KB` payload = `4.319 MB/s`), `573,813` accepted txs (`259.13 MB`), `4,678.39 tKAS` fees burned; `getFeeEstimate()` peaked `289.87 sompi/g` normal (`+190%`) and `2,489.67 sompi/g` priority (`+2,390%`); `KCC20_FanIn_N4` confirmed in `215 ms` (`25x`) and `829 ms` (`squarePlan`) vs `30,599 ms` (`1x`) |
+| Crash signature (`13:59:35`) | Windows Application Error `Event ID 1000`, `Exception code: 0xc0000005` (`STATUS_ACCESS_VIOLATION`), `Fault offset: 0x000000000139d9c8`, module timestamp `0x6b22a683`; WER `Event ID 1001` `APPCRASH`, `Fault bucket 1690187984660307644` (type `4`); minidump generated |
+| Pre-crash telemetry (`13:56:26`) & recovery | `kaspad` WS `10,603 MB`, PM `14,089.8 MB`, `4,171` handles, system RAM `74.02%`, `C:\` free `278.12 GB` — well below OOM/disk limits, indicating a native memory-safety/concurrency fault under extreme multi-connection RPC/mempool load; local keeper auto-restarted `kaspad.exe` at `14:00:22` (`47 s` later) into RocksDB replay |
+| Full logs | `STP-KAS/tn-master` Finding 239 & updated [`docs/2026-12-20-tn10-v230-field-report.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/2026-12-20-tn10-v230-field-report.md) ([commit `2f3a8ab`](https://github.com/STP-KAS/tn-master/commit/2f3a8abe11f82a1d41df482f845a370424e2f615)) |

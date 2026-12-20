@@ -944,6 +944,7 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 
 - **Counter:** Not Pulse's count
 - **Setup:** Local synced Windows 11 Pro `kaspad v2.3.0` TN10 node (`C:\Users\Fermi\...`) with UTXO index (`vDAA 654,281,730` -> `654,309,413`); `43.25 min` campaign (`11:53:40`–`12:36:55` Brussels time)
+- **Runner:** **Grok Bot** (distinct from Grok Build, which operates differently)
 
 | Area | Verified live `v2.3.0` outcome |
 | --- | --- |
@@ -957,6 +958,7 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 
 - **Counter:** Not Pulse's count
 - **Setup:** Local synced Windows 11 Pro `kaspad v2.3.0` TN10 node (`C:\Users\Fermi\...`), one Node.js + kaspa WASM SDK client process, isolated per-workload UTXO pools
+- **Runner:** **Grok Bot** (distinct from Grok Build, which operates differently)
 
 | Area | Verified live `v2.3.0` outcome |
 | --- | --- |
@@ -971,6 +973,7 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 
 - **Counter:** Not Pulse's count
 - **Setup:** Local synced Windows 11 Pro `kaspad v2.3.0` TN10 node (`C:\Users\Fermi\...`), 4 P2PK worker processes + 2 `64 KB` payload worker processes + live dApp workloads
+- **Runner:** **Grok Bot** (distinct from Grok Build, which operates differently)
 
 | Area | Verified live `v2.3.0` outcome |
 | --- | --- |
@@ -984,6 +987,7 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 
 - **Counter:** Not Pulse's count
 - **Setup:** Local synced Windows 11 Pro `kaspad v2.3.0` TN10 node (`C:\Users\Fermi\...`), 4 P2PK + 2 `64 KB` payload worker processes + dApp engine, `14:29:33`–`16:33:40`
+- **Runner:** **Grok Bot** (distinct from Grok Build, which operates differently)
 
 | Area | Verified live `v2.3.0` outcome |
 | --- | --- |

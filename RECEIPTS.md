@@ -998,3 +998,19 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 | dApps | AmmPool `1,602`, KOC2 `1,065`, KCC-20 std `642`, fan-in `630` confirmed with no rejections; `vault` `9`, `peg` `6`, `seal_escrow_N6` `0` confirmed (mostly rejected) |
 | Caveats | In-run `kaspad` memory sampler tracked a stale PID; contract-locked test coins (AmmPool, vault/peg/escrow/KCC-20) left on TN10 unquantified; `5,233.46 tKAS` swept, all 21 ephemeral keys at `0.0000 tKAS` |
 | Full logs | `STP-KAS/tn-master` Finding 240 & updated [`docs/2026-12-20-tn10-v230-field-report.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/2026-12-20-tn10-v230-field-report.md) ([commit `0cca317`](https://github.com/STP-KAS/tn-master/commit/0cca317245dda27e0ea9e8d3c38002ff9372a787)) |
+
+## 2026-12-20 — TN10 `kaspad v2.3.0` crash-isolation campaign: pure P2PK reproduces `0xc0000005`, pure `64 KB` & pure covenants stay crash-free (Finding 241, Evidence A)
+
+- **Counter:** Not Pulse's count
+- **Setup:** Local synced Windows 11 Pro `kaspad v2.3.0` TN10 node (`C:\Users\Fermi\...`), isolated sequential phases (`17:38:03`–`18:20:43` Brussels time) with fixed reconnect/sync recovery and live `kaspad` PID sampling
+- **Runner:** **Grok Bot** (distinct from Grok Build, which operates differently)
+
+| Area | Verified live `v2.3.0` outcome |
+| --- | --- |
+| Phase A (Pure P2PK) | `741,263` submitted / `722,648` accepted (`1,850.1` avg tx/s, `141.28 MB`, `5,975.86 tKAS` fees, max WS `4,975.5 MB`) — **CRASHED `kaspad.exe` at `17:44:13`** with the exact same signature (`Event ID 1000`, `0xc0000005`, offset `0x000000000139d9c8`, timestamp `0x6b22a683`; 4th today) |
+| Phase A Confirm (Pure P2PK) | `904,959` submitted / `728,937` accepted (`1,863.3` avg tx/s, spike `3,446.4 tx/s`, max WS `3,186.8 MB`) — **crash-free** (1/2 repro; intermittent/state-dependent) |
+| Phase B (Pure `64 KB` payloads) | Ramped `20->40->60->80 tx/s`, `24,397` accepted / **`1,529.58 MB` (`1.53 GB`)**, peak fee `192.85` / `732.39 sompi/g`, max WS `5,134.9 MB` — **crash-free** |
+| Phase C (Pure SilverScript covenants) | `1,053` confirmed / `3,793` rejected / `0` timeouts (`AmmPool` `997/0`, `peg` `54/0`, `vault` `2/3,739`, `escrow` `0/54`), max WS `5,816.4 MB` — **crash-free** |
+| Background & prior history | Local `sixpack.wtf`/Till HTTP server had zero connections to `kaspad`. `watch-kvot-pool` (`7` stock miners + `2` wRPC nodes `a1`/`a2`) auto-recovered in ~`4 min` (`17:48:15`). `watch-kaspad-down.log` showed **3 identical `0x000000000139d9c8` crashes on `2026-12-19`** (`20:43:24`, `20:46:32`, `23:19:59`) before today's Grok Bot runs |
+| Sweep & post-run state | `7,940.96 tKAS` swept in `38` txs; all `23` ephemeral keys verified at `0.0000 tKAS`; post-run `kaspad` synced (WS `5,809.2 MB`, `7` stock miners active, RAM `58.06%`, `291.78 GB` free on `C:\`) |
+| Full logs | `STP-KAS/tn-master` Finding 241 & updated [`docs/2026-12-20-tn10-v230-field-report.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/2026-12-20-tn10-v230-field-report.md) ([commit `a8311e6`](https://github.com/STP-KAS/tn-master/commit/a8311e6)) |

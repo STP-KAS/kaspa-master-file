@@ -884,3 +884,17 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 | `kaspad` OS telemetry (38 samples) | Working Set `4,905.41 -> 4,952.05 MB` peak -> `4,923.42 MB` post-cooldown (`+0.37%` net); Private `8,084.97 -> 8,043.38 MB`; Handles `3,835 -> 3,777` (no leak); CPU `+128.80 s`; Drive free `269.90 -> 270.01 GB` (flat) |
 | Bankroll sweep & cleanup | `38` consolidation txs returned `500.0013 tKAS`; verified `0` UTXOs and `0.0000 tKAS` across all 7 ephemeral roles; temp dirs and key files removed |
 | Full logs | `STP-KAS/tn-master` Findings 222–224 ([`tn10-v230-endurance-mempool-limits-2026-12-20.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/tn10-v230-endurance-mempool-limits-2026-12-20.md)), `STP-KAS/pow-rail` [`docs/tn10-v230-recheck-2026-12-20.md`](https://github.com/STP-KAS/pow-rail/blob/main/docs/tn10-v230-recheck-2026-12-20.md) |
+
+
+### 2026-12-20 (Brussels ~09:58) — TN10 `v2.3.0` Hardened `seal_escrow`, Full Oracle `datasig` Covenants, and `1,000`-Tx Chain / Mid-Burst Mempool Proof (Evidence A)
+
+- **Counter:** Not Pulse's count
+- **Setup:** Local synced Windows 11 Pro `kaspad v2.3.0` TN10 node with UTXO index (`vDAA ~654,207,319`); SilverScript `v1.0.0` (`silverc`)
+
+| Area | Verified live `v2.3.0` outcome |
+| --- | --- |
+| Hardened `pow-rail` `seal_escrow_hardened.sil` (`264 B`) | Binding `tx.outputs[this.activeInputIndex]` **CONFIRMED** normal sponsored release (`764 ms`), **REJECTED ON-CHAIN** the 2-in/1-out satisfaction exploit (`script ran, but verification failed`), and **CONFIRMED** honest 2-in/2-out batch release (`656 ms`) |
+| `kas-vault-lab` oracle `datasig` lifecycles | `clock-probe.sil` (`795 B`) & `clock.sil` (`236 B`) rejected early spends and confirmed mature spends after `25` DAA (`328 / 545 ms`); `vault.sil` (`12,493 B`) rejected 3/3 negative oracle probes at `cb=35` and confirmed `mint` (`cb=35`), 2-input `noteMove`, 2-input `repay/burn`, `withdraw`, and underwater 2-input `liquidate` (`cb=30`, `2.625 tKAS` seized); `peg.sil` (`9,369 B`) confirmed `refreshSolo`, `mint` (`cb=32`), 2-input `refreshPair`, 2-input `redeem`, and `withdraw` |
+| `1,000`-tx chain & zero-delay `getMempoolEntries` | **`1,000/1,000`** consecutive unconfirmed child txs accepted in `450 ms` (`2,222.2 tx/s`, `0` rejections) and confirmed in `284.4 s`; `200 × 64 KB` burst (`12.8 MB`) lifted fees to `168.96` normal / `279.62` priority (`+179.6%`); `getMempoolEntries` returned `0` at every mid-chain and zero-delay mid-burst sample even while RPC confirmed mempool residency (`already spent ... in the mempool`) |
+| Sweep & cleanup | `0.0000 tKAS` remaining across all 11 ephemeral P2PK roles; all temp dirs and key files removed |
+| Full logs | `STP-KAS/tn-master` Findings 225–227 ([`tn10-v230-practice-covenants-chain-2026-12-20.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/tn10-v230-practice-covenants-chain-2026-12-20.md)), `STP-KAS/pow-rail` [`docs/tn10-v230-hardened-escrow-2026-12-20.md`](https://github.com/STP-KAS/pow-rail/blob/main/docs/tn10-v230-hardened-escrow-2026-12-20.md), `STP-KAS/kas-vault-lab` [`REPORT-tn10-v230-oracle-lifecycles-2026-12-20.md`](https://github.com/STP-KAS/kas-vault-lab/blob/main/REPORT-tn10-v230-oracle-lifecycles-2026-12-20.md) |

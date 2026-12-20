@@ -1014,3 +1014,16 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 | Background & prior history | Local `sixpack.wtf`/Till HTTP server had zero connections to `kaspad`. `watch-kvot-pool` (`7` stock miners + `2` wRPC nodes `a1`/`a2`) auto-recovered in ~`4 min` (`17:48:15`). `watch-kaspad-down.log` showed **3 identical `0x000000000139d9c8` crashes on `2026-12-19`** (`20:43:24`, `20:46:32`, `23:19:59`) before today's Grok Bot runs |
 | Sweep & post-run state | `7,940.96 tKAS` swept in `38` txs; all `23` ephemeral keys verified at `0.0000 tKAS`; post-run `kaspad` synced (WS `5,809.2 MB`, `7` stock miners active, RAM `58.06%`, `291.78 GB` free on `C:\`) |
 | Full logs | `STP-KAS/tn-master` Finding 241 & updated [`docs/2026-12-20-tn10-v230-field-report.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/2026-12-20-tn10-v230-field-report.md) ([commit `a8311e6`](https://github.com/STP-KAS/tn-master/commit/a8311e6)) |
+
+### 2026-12-20 — Zero-downtime forensic symbolization of TN10 `kaspad.exe v2.3.0` `0xc0000005` crashes (Finding 242)
+- **Runner:** **Grok Bot** (distinct from Grok Build, which operates differently)
+
+| Area | Verified forensic outcome |
+| --- | --- |
+| Scope & downtime | Read-only binary (`C:\Users\Fermi\Documents\kaspa\groks-wallet\bin\v2.3.0\kaspad.exe`, timestamp `0x6b22a683`, `rustc` `20ddd01716a87c0fcf06ae4752d85a4abc15bcdf`), 4 local minidumps, Event Log, and crash-journal audit; **zero miner/node downtime**; temporary box copies deleted |
+| `0x139d9c8` (`24/30` `v2.3.0` crashes, 80%) | `rayon-core-1.12.1\src\registry.rs:885` (`WorkerThread::steal`, `.pdata` `0x139d8a0..0x139da4b`, calling `crossbeam-deque-0.8.5\src\deque.rs:64` at `0x13a08f0`); `mov rax, QWORD PTR [r12]` reading `0xffffffffffffffff` after `RDI` shifted `+0x60` to `caller_RBP` across all 3 analyzed dumps |
+| `0x1585f00` (`2/30` `v2.3.0` crashes) | `tokio-1.42.1\src\runtime\io\driver.rs` / `mio-1.0.2\src\event\events.rs:212:9` (`Events::clear`, `.pdata` `0x1585e30..0x15861a7`); `movups XMMWORD PTR [rcx+0xc], xmm0` writing `0x40c` with swapped `RDX=0x400` and `R8=0x4f9320c0000` |
+| Other `v2.3.0` offsets (`4/30`) | `3x` `0x1a24725` (`RocksDB compaction_iterator.cc`) and `1x` `0x1a1905a` (`RocksDB` blob region) |
+| 19–20 Dec log correlation | All 3 `2026-12-19` crashes (`20:43:24`, `20:46:32`, `23:19:59`) and `2026-12-20 03:34:09` occurred during quiet TN10 sync (`13.9–14.9 u-tps`, `0` RPC txs/s, `7` stock miners + `2` KVOT slots active, zero pre-crash error/OOM lines) |
+| Host-wide crashes & hardware context | Prior `v2.1.0\kaspad.exe` also had `20` `0xc0000005` crashes (`1–16 Dec`); unrelated `MsMpEng.exe` (`3x`), `TiWorker.exe` (`1x`), and `rustc.exe` (`2x`) also hit `0xc0000005`; host CPU is `i7-13700K` on BIOS `1402` (`2023-09-08`) with unpatched microcode `0x011D` (`0` WHEA errors). **Do not report `0x139d9c8` upstream as a confirmed `v2.3.0` bug** until tested on a second host or after BIOS/microcode update (`0x12B`/`0x12F`) |
+| Full logs | `STP-KAS/tn-master` Finding 242 & updated [`docs/2026-12-20-tn10-v230-field-report.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/2026-12-20-tn10-v230-field-report.md) ([commit `f9d2afb`](https://github.com/STP-KAS/tn-master/commit/f9d2afb13f351f92f7999358ca10b234e57b2b75)) |

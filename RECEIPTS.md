@@ -911,3 +911,17 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 | `AmmPool.sil` (`281 B`) for `1984/dex-pool.mjs` | Genesis `10 tKAS / 100,000` cents (`feeBps = 30`, `124 ms`); **5/5** adversarial rejections (`k`-invariant, zero-fee skimming, P2PK drain, wrong-owner continuation, unauthorized close); **3/3** honest swaps (including mid-`64 KB` burst swap using hardened `squarePlan` in `374 ms`); clean owner `close` reclaimed `100%` (`10.92831973 tKAS`, `248 ms`) |
 | Sweep & cleanup | `0.0000 tKAS` remaining across all 6 ephemeral P2PK roles; all temp dirs, zips, and key files removed |
 | Full logs | `STP-KAS/sixpack.wtf` [`REPORT-tn10-v230-kcc20-fee-amm-2026-12-20.md`](https://github.com/STP-KAS/sixpack.wtf/blob/main/REPORT-tn10-v230-kcc20-fee-amm-2026-12-20.md), `STP-KAS/tn-master` Findings 228–230 ([`tn10-v230-kcc20-fee-amm-2026-12-20.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/tn10-v230-kcc20-fee-amm-2026-12-20.md)) |
+
+### 2026-12-20 (Brussels ~10:36) — TN10 `v2.3.0` Exact Script/Budget Cliffs, `KOC2` Large-Payload Round-Trip & Full `promise-pass.sil` Proof (Evidence A)
+
+- **Counter:** Not Pulse's count
+- **Setup:** Local synced Windows 11 Pro `kaspad v2.3.0` TN10 node with UTXO index (`vDAA ~654,232,004`); SilverScript (`silverc` `0.1.0`)
+
+| Area | Verified live `v2.3.0` outcome |
+| --- | --- |
+| Exact P2SH redeem-script & push/op cliffs | Exact cliff: **`249,675 B` accepted** (`nodeMass 500,000`) vs **`249,676 B` rejected** (`transient mass 1,000,004 > 1,000,000`). No `520 B` `MAX_SCRIPT_ELEMENT_SIZE` (`249,668 B` single inner push confirmed live) and no `201`-op `MAX_OPS_PER_SCRIPT` (`2,000 × OP_NOP` confirmed at `cb = 100`) |
+| Exact `computeBudget` ceiling & mass formula | `nodeMass = 626 + 100 × cb` and `limit = 9,999 + 10,000 × cb` (explaining P2PK's `cb >= 10` floor). Exact ceiling: **`4,993` confirmed** (`nodeMass 499,926`, `203 ms`) vs **`4,994` rejected** (`compute mass 500,026 > 500,000`) |
+| `KOC2` large-payload anchoring & round-trip | Confirmed `1,024 B` (`224 ms`), `65,536 B` (`414 ms`), `204,800 B` (`423 ms`), and `249,000 B` (`1,028 ms`); **4/4** fetched back via `getBlocks` and verified byte-for-byte + SHA-256 + Schnorr sig. `249,737 B` rejected (`transient mass 1,000,004 > 1,000,000`) |
+| `promise-pass.sil` (`669 B`) full lifecycle | Genesis (`207 ms`); **7/7** adversarial `pass` rejections; honest `pass` (`406 ms`, `covenantId` preserved); **5/5** adversarial `claim` rejections; honest `claim` (`416 ms`, `1.0 tKAS` locker + `1.0 tKAS` bearer2, covenant UTXO spent) |
+| Sweep & cleanup | `0.0000 tKAS` remaining across all 6 ephemeral P2PK roles (`0.30 tKAS` unspendable P2SH probe dust from 6 rejected cliff probes); all temp dirs, archives, and key files removed |
+| Full logs | `STP-KAS/kaspa-ots-note` [`REPORT-tn10-v230-koc2-large-payload-2026-12-20.md`](https://github.com/STP-KAS/kaspa-ots-note/blob/main/REPORT-tn10-v230-koc2-large-payload-2026-12-20.md), `STP-KAS/kas-vault-lab` [`REPORT-tn10-v230-promise-pass-2026-12-20.md`](https://github.com/STP-KAS/kas-vault-lab/blob/main/REPORT-tn10-v230-promise-pass-2026-12-20.md), `STP-KAS/tn-master` Findings 231–233 ([`tn10-v230-script-cliffs-koc2-promise-pass-2026-12-20.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/tn10-v230-script-cliffs-koc2-promise-pass-2026-12-20.md)) |

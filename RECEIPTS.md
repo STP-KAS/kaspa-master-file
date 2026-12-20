@@ -978,3 +978,19 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 | Crash signature (`13:59:35`) | Windows Application Error `Event ID 1000`, `Exception code: 0xc0000005` (`STATUS_ACCESS_VIOLATION`), `Fault offset: 0x000000000139d9c8`, module timestamp `0x6b22a683`; WER `Event ID 1001` `APPCRASH`, `Fault bucket 1690187984660307644` (type `4`); minidump generated |
 | Pre-crash telemetry (`13:56:26`) & recovery | `kaspad` WS `10,603 MB`, PM `14,089.8 MB`, `4,171` handles, system RAM `74.02%`, `C:\` free `278.12 GB` — well below OOM/disk limits, indicating a native memory-safety/concurrency fault under extreme multi-connection RPC/mempool load; local keeper auto-restarted `kaspad.exe` at `14:00:22` (`47 s` later) into RocksDB replay |
 | Full logs | `STP-KAS/tn-master` Finding 239 & updated [`docs/2026-12-20-tn10-v230-field-report.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/2026-12-20-tn10-v230-field-report.md) ([commit `2f3a8ab`](https://github.com/STP-KAS/tn-master/commit/2f3a8abe11f82a1d41df482f845a370424e2f615)) |
+
+
+### 2026-12-20 (Brussels ~17:10) — TN10 `kaspad v2.3.0` 3-Hour Soak Stopped at Cycle 12 of 18, Third `0xc0000005` Crash (Evidence A)
+
+- **Counter:** Not Pulse's count
+- **Setup:** Local synced Windows 11 Pro `kaspad v2.3.0` TN10 node (`C:\Users\Fermi\...`), 4 P2PK + 2 `64 KB` payload worker processes + dApp engine, `14:29:33`–`16:33:40`
+
+| Area | Verified live `v2.3.0` outcome |
+| --- | --- |
+| Crashes | Same signature three times today (`Event ID 1000`, `0xc0000005`, offset `0x000000000139d9c8`, module timestamp `0x6b22a683`): `13:59:35`, `14:30:54`, `16:32:08` — the last at the ~`100 tx/s` sustained level, system RAM ~`58%` |
+| Soak outcome | 11 of 18 cycles completed (`7,447 s`); our orchestrator exited on an unhandled `WebSocket is not connected` after the third crash (no reconnect path) |
+| Throughput | `667.7 tx/s` in cycle 1, then ~`94–128 tx/s`; cause verified in logs: P2PK/payload pools at `0` healthy UTXOs at every refill from cycle 2, refills of only 25/16 UTXOs per pool per cycle |
+| Totals | `844,197` accepted of `1,261,880` submitted, `1,618.58 MB`, `44,110.13 tKAS` fees; peaks `734.96` normal / `6,220.55` priority `sompi/g`; rejections `double_spend` `247,932`, `already_in_mempool` `140,007`, `mempool_orphan` `28,278`, `rpc_disconnected` `889`, `script_or_covenant_verify` `566` |
+| dApps | AmmPool `1,602`, KOC2 `1,065`, KCC-20 std `642`, fan-in `630` confirmed with no rejections; `vault` `9`, `peg` `6`, `seal_escrow_N6` `0` confirmed (mostly rejected) |
+| Caveats | In-run `kaspad` memory sampler tracked a stale PID; contract-locked test coins (AmmPool, vault/peg/escrow/KCC-20) left on TN10 unquantified; `5,233.46 tKAS` swept, all 21 ephemeral keys at `0.0000 tKAS` |
+| Full logs | `STP-KAS/tn-master` Finding 240 & updated [`docs/2026-12-20-tn10-v230-field-report.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/2026-12-20-tn10-v230-field-report.md) ([commit `0cca317`](https://github.com/STP-KAS/tn-master/commit/0cca317245dda27e0ea9e8d3c38002ff9372a787)) |

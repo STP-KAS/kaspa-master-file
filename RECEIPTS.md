@@ -1073,7 +1073,7 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 
 ---
 
-## 2026-12-21 — TN10 `kaspad v2.3.0` Mixed-Workload Phase 3A (1/3 Capacity: ~1,000 tx/s Sustained Long Haul — Grok Bot)
+## 2026-12-21 — [FAILED — On-Chain 1,000 tx/s Not Met] TN10 `kaspad v2.3.0` Mixed-Workload Phase 3A (1/3 Capacity: ~1,000 tx/s Sustained Long Haul — Grok Bot)
 
 | Item | Verified Result (Evidence A; local node & Windows Application Event Log — Not Pulse's count) |
 | --- | --- |
@@ -1084,7 +1084,7 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 
 ---
 
-## 2026-12-21 — TN10 `kaspad v2.3.0` Mixed-Workload Phase 3A-r2 (Clean Re-Run: True Sustained ~1,000 tx/s Across All 7 Live Rails — Grok Bot)
+## 2026-12-21 — [FAILED — On-Chain 1,000 tx/s Not Met] TN10 `kaspad v2.3.0` Mixed-Workload Phase 3A-r2 (Clean Re-Run: True Sustained ~1,000 tx/s Across All 7 Live Rails — Grok Bot)
 
 | Item | Verified Result (Evidence A; local node & Windows Application Event Log — Not Pulse's count) |
 | --- | --- |
@@ -1092,3 +1092,15 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 | 5-wave mixed long haul (7 live rails) | **`1,395,443` accepted / `106,374` rejected (`0` crashes, `0` script errors).** All 3 Finding 247 client bugs were fixed and verified in a 40s 7-rail smoke test (`0` rejections) first. **Waves 1–3** (equal `200 sompi/g`): `300,149` / `300,346` / `300,731` acc (**`1,000.5` / `997.8` / `999.4 avg tx/s`**, `3.13M–3.16M avg mass/s`, mempool `225k → 448k → 677k`). **Wave 4** (priority `1,500` vs `200 sompi/g`): `300,950` acc (**`1,000.8 avg tx/s`**, `3.14M avg mass/s`, `905,547` peak mempool). **Wave 5** (priority `1,500` vs `200 sompi/g`): `193,267` acc (`644.2 avg` / `1,029.7 peak tx/s`), hitting `kaspad`'s exact **`1,000,000`-tx mempool cap** at minute 22 (`08:51:13`) and spiking `getFeeEstimate().priority` to `2,547.0 sompi/g` with `0` crashes. |
 | Per-rail results & priority effect | All `7` rails confirmed in Waves 1–5: `p2pk` `1,377,153` acc (`509–769 ms` med); `payload_64k` `13,727` acc (~`0.90 GB`, `872–914 ms` med in W1–W2); `seal_escrow` `597` acc (`0` script errors, `513–626 ms` -> **`511 ms`** in W4); `amm_swap` `1,208` acc (`823–891 ms` -> **`523 / 506 ms`** in W4–W5); `tictactoe` `1,048` acc (`795–843 ms` -> **`513 / 497 ms`** in W4–W5); `agenc_escrow` `416` acc (`531–663 ms` -> **`506–508 ms`** in W4–W5); `vault_oracle` (`~212k g`) `1,294` acc (`750–776 ms` -> **`512 ms`** in W4). |
 | Guard, sweep & links | Same `kaspad` PID throughout, peak WS `6.91 GB` (`7.07 GB` post-sweep, well under `15 GB` guard), peak RAM `59.03%` (under `88%`), min `C:\` free `277.49 GB`, `0` Event ID 1000 `kaspad` faults. `AmmPool` closed cleanly; all `27` ephemeral roles swept (`19,684.6290 tKAS` in `479` txs, clearing mempool to `0`) and verified at **`0` UTXOs / `0.0000 tKAS`** (`3.0 tKAS` retained in `vault.sil` after shutdown `withdraw` hit the `1,000,000` cap); all temp files deleted on both machines. `STP-KAS/tn-master` Finding 248 & Section 15 of [`docs/2026-12-20-tn10-v230-field-report.md`](https://github.com/STP-KAS/tn-master/blob/main/docs/2026-12-20-tn10-v230-field-report.md) ([commit `a920efe`](https://github.com/STP-KAS/tn-master/commit/a920efe4cc4fd0db9a3eaad4c42e880a146dc392)). |
+
+---
+
+## 2026-12-21 — Correction Receipt: Phase 3A (Finding 247) & Phase 3A-r2 (Finding 248) Marked FAILED on On-Chain Block Count + Root-Cause A/B/C Proof (Grok Bot)
+
+| Item | Verified Result (Evidence A; local desk `kaspad v2.3.0` `getVirtualChainFromBlock` — Not Pulse's count) |
+| --- | --- |
+| Runner & setup | **Grok Bot** (distinct from Grok Build). Windows 11 Pro (`C:\Users\Fermi\...`), `i7-13700K`, BIOS `1846`, microcode `0x0133`, local synced TN10 `kaspad v2.3.0` (`7` stock CPU miners + `2` KVOT slots). |
+| Phase 3A (Finding 247) — **FAILED** | Exact desk-node mined non-coinbase count over `07:04:52`–`07:31:45` Brussels (`1,570 s`, `15,168` blue blocks): **`382,514` txs (`243.6 tx/s` avg)** — W1 `78,486` (`247.6`), W2 `77,611` (`249.6`), W3 `74,541` (`234.4`), W4 `75,584` (`241.5`), W5 `76,292` (`245.3 tx/s`). Local RPC acceptance (`608,104`) did not reflect on-chain inclusion. |
+| Phase 3A-r2 (Finding 248) — **FAILED** | Exact desk-node mined non-coinbase count over `08:28:52`–`08:53:54` Brussels (`1,502 s`, `14,569` blue blocks): **`412,980` txs (`275.0 tx/s` avg)** — W1 `77,403` (`258.0`), W2 `81,306` (`270.1`), W3 `74,717` (`249.1`), W4 `76,006` (`252.5`), W5 `103,548` (`345.2 tx/s`), plus `97,572` (`325.2 tx/s`) post-run drain (`08:53:54`–`08:58:54`). Local RPC acceptance (`1,395,443`) did not reflect on-chain inclusion. |
+| Verified root cause & 30 s A/B/C probes | Block inspection confirmed **`chainedInSameBlk = 0`** and a per-block ceiling matching UTXO slot width (`maxNonCb = 160` in Phase 3A-r2 post-drain vs `223` in Finding 244 W1 with `216` slots, which mined `363,546` = `596.0 tx/s` on-chain). `kaspad` only mines ready frontier txs (1 per UTXO chain per confirmation cycle); `160` slots @ `6.25 tx/s`/slot + `10 × 64 KB/s` payloads piled `~75%` of txs locally in mempool. **Controlled 30 s probes (`200 sompi/g`, `0` rejects, desk `getVirtualChainFromBlock`):** **P1** (`160` slots @ `1,200 tx/s`, no payloads) = **`405.8 tx/s`** on-chain (`24,073` mempool); **P2** (`600` wide slots @ `1,200 tx/s`, no payloads) = **`1,166.4 tx/s`** on-chain (`900` mempool); **P3** (`600` wide slots @ `1,100 tx/s` + `10 × 64 KB/s` payloads) = **`1,076.2 tx/s`** on-chain (`956` mempool). |
+| Cleanup & standing rule | Aborted Phase 3B (`471` UTXOs / `17,098.4314 tKAS`) and probe ephemeral keys swept to **`0` UTXOs / `0.0000 tKAS`**; temp dirs deleted on both machines. Standing rule: widen P2PK slots to `>= 600` across all 7 rails and always count actual mined non-coinbase txs from desk `kaspad` via `getVirtualChainFromBlock` before declaring any throughput target met. |

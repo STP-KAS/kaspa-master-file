@@ -1161,3 +1161,4 @@ This is not a neuron clock and it does not arm a storm. Hosts are not named. Not
 
 - 2026-12-21 — `STP-KAS/tn-master` `ade2b27`: added `history-of-runs/` (one index of every TN10 run, plus 20 Dec and 20–21 Dec `v2.3.0` run pages, Grok Bot); README, RECAP, OBSERVED-FOR-DEVELOPERS, METRICS and history/TIMELINE brought up to Finding 254; `history/` kept in place for link stability.
 - 2026-12-21 — `STP-KAS/tn-master` `47bf181`: landing page now leads with 20–21 Dec (Finding 254) and a linked Key runs table; Sep–Nov headline table moved to `history-of-runs/`; every TIMELINE row linked to its analysis; WHAT-WHY-HOW updated (Grok Bot).
+- 2026-12-21 — `STP-KAS/tn-master` `ad0bcc8` + `e2cadc8`: "runs" used instead of "storms" in navigation and prose; note that `history/storms/` keeps its legacy path, `history-of-runs/` holds all new run reports, `docs/` is for playbooks and reference (Grok Bot).

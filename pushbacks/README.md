@@ -12,3 +12,4 @@ The rest of `kaspa-master-file` stays strictly facts-only, with every line sourc
 | [2026-12-20](2026-12-20.md) | O52–O55 | DAGKnight PR #1200 reroute / rank saving; mempool minimum relay fee vs. feerate mass basis; P2P replace-by-fee; safe-RPC `allow_orphan` |
 | [2026-12-21](2026-12-21.md) | O56–O57 | Active KIP-4 constants & 11-sample trimmed-mean PMT vs. live code; `estimate_network_hashes_per_second` silent `Uint192` → `u64` truncation |
 | [2026-12-25](2026-12-25.md) | O58–O59 | Unbounded GHOSTDAG before pruning/difficulty/mergeset-limit checks in ordinary `validate_header`; `SortableBlock` `PartialEq` vs. `Ord` mismatch |
+| [2026-12-26](2026-12-26.md) | O60–O61 | `serialize_coinbase_payload` / `modify_coinbase_payload` not enforcing `max_coinbase_payload_len` (+ late RPC length check); `check_transaction_outputs_count` reporting `max_tx_inputs` |

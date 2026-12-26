@@ -37,6 +37,7 @@ This is an experiment, and whether it is useful is open to debate. A row can lag
 - [`RECEIPTS.md`](RECEIPTS.md): older README sections (dated receipts and the reference sections 0–10).
 - [`STP-REPOS.md`](STP-REPOS.md): what each STP-KAS repository is.
 - [`PROCESS.md`](PROCESS.md): how branches, challenges, and merges reach main.
+- [`STANDING-RULES.md`](STANDING-RULES.md): our 24 operational standing rules (testnet scope, Evidence A, multi-host attribution, cross-audits, Storm parameter, and disclaimers).
 - [`DISCLAIMER.md`](DISCLAIMER.md): experimental only, not a product.
 
 ## Now (read this first)

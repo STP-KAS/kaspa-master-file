@@ -171,6 +171,12 @@
           "note": "Tip eade853 (2 Jul 2025), version 0.0.1, ISC, README says alpha. Episode commands ride in a tx payload: 4-byte prefix, 4-byte nonce, then the command. The generator grinds the nonce until 10 chosen bits of the tx id match. The engine stores a rollback stack and drops an episode after 2592000 DAA scores, which is three days at 10 scores per second. Workspace pins rusty-kaspa tag v1.0.0, published 31 Mar 2025. The tic-tac-toe example defaults to testnet-10 and takes --kaspa-private-key. This desk does not run it. Not the vprogs guest. Not SilverScript. rusty-kaspa #954 is still open against base toccata, behind, last update 1 May 2026, no comments. Not a pull against master."
         },
         {
+          "name": "Kaspa Epsilon",
+          "url": "https://github.com/michaelsutton/kaspa-epsilon",
+          "chip": "research",
+          "note": "michaelsutton/kaspa-epsilon bc4a42f4 (28 Dec 2026, Introduce L1+ε). Rust research prototype. It checks a proposed redeem script against the lock on a live P2SH output. Consensus is unchanged. No public service is deployed. The TN14 observer in that repo is built against rusty-kaspa e14645cb (v2.3.0-tn14.1, #1217). 28 Dec 17:47 Europe/Brussels, read-only, on the operator's already-synced public TN14 node, kaspad 2.3.0-tn14.1: control verified a 35-byte synthetic successor against one real header (no containing hash, one lookup); follow 1 returned 16 added blocks, 31 transactions, 25 inputs, 0 P2SH, 0 openings. No transaction was submitted. This is not a coverage measurement. Study: STP-KAS/kaspa-epsilon-note. Run log: STP-KAS/tn-master history-of-runs/2026-12-28-tn14-epsilon-foundations.md. Not a deployed data service."
+        },
+        {
           "name": "kaspa-xmss",
           "url": "https://github.com/biryukovmaxim/kaspa-xmss",
           "chip": "research",

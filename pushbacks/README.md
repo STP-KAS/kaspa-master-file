@@ -14,3 +14,4 @@ The rest of `kaspa-master-file` stays strictly facts-only, with every line sourc
 | [2026-12-25](2026-12-25.md) | O58–O59 | Unbounded GHOSTDAG before pruning/difficulty/mergeset-limit checks in ordinary `validate_header`; `SortableBlock` `PartialEq` vs. `Ord` mismatch |
 | [2026-12-26](2026-12-26.md) | O60–O61 | `serialize_coinbase_payload` / `modify_coinbase_payload` not enforcing `max_coinbase_payload_len` (+ late RPC length check); `check_transaction_outputs_count` reporting `max_tx_inputs` |
 | [2026-12-27](2026-12-27.md) | O62–O63 | Address manager: a full store of successful peers drops newly learned addresses; `getPeerAddresses` lists expired bans |
+| [2026-12-28](2026-12-28.md) | O64 | Open #1234: after the PQ fork, `OpZkPrecompile` skips ZK argument encoding checks and the tag cost |
